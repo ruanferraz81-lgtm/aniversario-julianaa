@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Juliana ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#f3e9dc;
+    font-family: 'Georgia', serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.envelope{
+    position:relative;
+    width:350px;
+    height:220px;
+    background:#c44536;
+    cursor:pointer;
+    border-radius:8px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.envelope:before{
+    content:'';
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:175px solid transparent;
+    border-right:175px solid transparent;
+    border-bottom:120px solid #e17055;
+    top:-120px;
+    left:0;
+}
+
+.texto-envelope{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    top:90px;
+    color:white;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.carta{
+    position:fixed;
+    inset:0;
+    background:#fdf6e3;
+    padding:40px 25px;
+    overflow-y:auto;
+    display:none;
+    animation:fadeIn 2s forwards;
+}
+
+.conteudo{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+    font-size:2.3em;
+}
+
+p{
+    font-size:1.2em;
+    line-height:1.8em;
+    margin:18px 0;
+    opacity:0;
+    animation:aparecer 2s forwards;
+}
+
+p:nth-of-type(1){animation-delay:1s;}
+p:nth-of-type(2){animation-delay:4s;}
+p:nth-of-type(3){animation-delay:7s;}
+p:nth-of-type(4){animation-delay:10s;}
+p:nth-of-type(5){animation-delay:13s;}
+
+.versiculo{
+    font-style:italic;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes aparecer{
+    to{opacity:1;}
+}
+
+.botao{
+    margin-top:30px;
+    padding:12px 25px;
+    border:none;
+    background:#c44536;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.botao:hover{
+    background:#a93226;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ÁUDIO DE FUNDO EMOCIONANTE -->
+<audio id="musica" loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/03/21/audio_7d7c1b7a61.mp3?filename=emotional-piano-138567.mp3" type="audio/mp3">
+</audio>
+
+<!-- SOM DE ENVELOPE -->
+<audio id="somEnvelope">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f0c5dcd5f.mp3?filename=paper-rustle-110627.mp3" type="audio/mp3">
+</audio>
+
+<div class="envelope" onclick="abrirCarta()">
+    <div class="texto-envelope">Para Juliana ❤️</div>
+</div>
+
+<div class="carta" id="carta">
+
+<div class="conteudo">
+
+<h1>Feliz Aniversário, Mãe</h1>
+
+<p>
+Hoje não é apenas um aniversário.
+Hoje o céu celebra o dia em que Deus decidiu enviar ao mundo a mulher mais incrivel desse mundo.
+</p>
+
+<p>
+Mãe, a senhora é minha fortaleza silenciosa.
+Foi a senhora quem orou por mim quando eu nem sabia que precisava.
+Foi a senhora quem lutou por mim quando eu nem entendia as batalhas.
+</p>
+
+<p>
+sou oque sou porque a senhora quem ensinou.
+Se eu tenho fé, foi a senhora quem plantou.
+Se eu tenho força, foi a senhora quem demonstrou.
+</p>
+
+<p class="versiculo">
+"Os filhos se levantam e a chamam bem-aventurada."  
+Provérbios 31:28
+</p>
+
+<p>
+Que Deus conceda à senhora saúde, paz e muitos anos de vida.
+Eu amo a senhora mais do que palavras podem explicar.
+Obrigado por ser meu lar.
+</p>
+
+<button class="botao" onclick="mensagemFinal()">Clique aqui 💌</button>
+
+</div>
+</div>
+
+<script>
+function abrirCarta(){
+    document.getElementById('somEnvelope').play();
+    document.querySelector('.envelope').style.display='none';
+    document.getElementById('carta').style.display='block';
+    document.getElementById('musica').play();
+}
+
+function mensagemFinal(){
+    alert("Mãe, eu sou quem sou porque a senhora nunca desistiu de mim. Feliz aniversário. Eu amo a senhora para sempre.");
+}
+</script>
+
+</body>
+</html>
